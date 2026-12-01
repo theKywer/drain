@@ -1,0 +1,11 @@
+import { useState } from 'react'
+import { Icon } from '@/components/ui/Icon'
+
+const sections = ['Аккаунт', 'Приватность', 'Уведомления', 'Внешний вид'] as const
+
+export function SettingsPage() {
+  const [section, setSection] = useState<(typeof sections)[number]>('Аккаунт')
+  const [quiet, setQuiet] = useState(true)
+  const [presence, setPresence] = useState(false)
+  return <div className="page-wrap settings-page"><div className="page-heading page-heading--compact"><div><span className="eyebrow">ТВОЁ ПРОСТРАНСТВО</span><h1>Настройки</h1><p>Сделай это место своим.</p></div></div><div className="settings-layout"><nav className="settings-nav" aria-label="Разделы настроек">{sections.map((item, index) => <button key={item} className={section === item ? 'is-active' : ''} onClick={() => setSection(item)}><Icon name={(['user', 'pin', 'bell', 'spark'] as const)[index]} size={16} />{item}<Icon name="chevron" size={14} /></button>)}</nav><section className="settings-content"><div className="settings-content__heading"><div><span className="eyebrow">ОСНОВНОЕ</span><h2>{section}</h2></div><span className="settings-placeholder">демо-режим</span></div><div className="settings-row"><div><strong>Имя пользователя</strong><small>То, как тебя находят в drain.</small></div><span className="settings-value">mira.wav <Icon name="chevron" size={14} /></span></div><div className="settings-row"><div><strong>Тихий режим</strong><small>Скрывать звук и напоминания после полуночи.</small></div><button className={`toggle${quiet ? ' is-on' : ''}`} onClick={() => setQuiet(!quiet)} aria-label="Тихий режим" aria-pressed={quiet}><i /></button></div><div className="settings-row"><div><strong>Показывать активность</strong><small>Делиться тем, что ты слушаешь или во что играешь.</small></div><button className={`toggle${presence ? ' is-on' : ''}`} onClick={() => setPresence(!presence)} aria-label="Показывать активность" aria-pressed={presence}><i /></button></div><div className="settings-row"><div><strong>Язык интерфейса</strong><small>Язык, на котором говорят страницы.</small></div><span className="settings-value">Русский <Icon name="chevron" size={14} /></span></div><div className="settings-footnote"><Icon name="moon" size={15} /><span>Настройки пока хранятся только в этом окне и исчезнут после перезагрузки.</span></div></section></div></div>
+}
